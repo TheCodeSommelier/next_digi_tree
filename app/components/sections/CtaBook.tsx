@@ -5,13 +5,11 @@ import { useRouter } from "next/navigation";
 
 import Button from "../UI/buttons/Button";
 import { ROUTES } from "@/app/routes";
-import { useIsMobile } from "@/app/hooks/useMobile";
 import SectionHeading from "../UI/SectionHeading";
 import SectionSubheading from "../UI/SectionSubheading";
 
 const CtaBook = () => {
   const router = useRouter();
-  const isMobile = useIsMobile(720);
 
   return (
     <section className="grid gap-8 py-26">
@@ -39,7 +37,7 @@ const CtaBook = () => {
           </SectionSubheading>
 
           <Button
-            onClick={() => router.push(ROUTES.getBook({ isMobile }))}
+            onClick={() => router.push(ROUTES.getBook())}
             className="w-1/3 md:w-1/2 xl:w-1/5"
           >
             Chci knihu
