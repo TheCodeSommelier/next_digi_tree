@@ -4,7 +4,6 @@ import { FC, FormEvent, useState } from "react";
 
 import { validateEmailForm } from "@/app/utils/feValidations/validateEmailForm";
 import { setFieldErrorState } from "@/app/utils/setFieldErrorState";
-import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/app/routes";
@@ -20,8 +19,6 @@ type Props = {
 
 const EmailForm: FC<Props> = ({ buttonLabel = "Poslat zprávu" }) => {
   const [isSent, setIsSent] = useState(false);
-  const searchParams = useSearchParams();
-  const defaultMessage = searchParams.get("message") ?? undefined;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -111,7 +108,6 @@ const EmailForm: FC<Props> = ({ buttonLabel = "Poslat zprávu" }) => {
             autoResize
             label="Zpráva"
             placeholder="Řekněte nám, co vás zajímá..."
-            defaultValue={defaultMessage}
           />
 
           <Button
